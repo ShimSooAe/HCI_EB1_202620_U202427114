@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+ <meta charset="UTF-8" />
+
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+ <title>Pulso Comercial - Prototipo UX/UI</title>
+
+ <link rel="stylesheet" href="./styles.css" />
+
+</head>
+
+<body>
+
+ <header class="topbar">
+
+  <div class="brand">
+
+   <span class="logo-badge" aria-hidden="true">PC</span>
+
+   <div>
+
+    <h1>Pulso Comercial</h1>
+
+    <small>CRM para pymes: prospectos, cotizaciones y postventa</small>
+
+   </div>
+
+  </div>
+
+  <nav aria-label="Navegación entre segmentos objetivo" class="segment-nav">
+
+   <button class="nav-btn active" data-target="view-seg1" aria-pressed="true">1. Tiempo limitado</button>
+
+   <button class="nav-btn" data-target="view-seg2" aria-pressed="false">2. Accesibilidad</button>
+
+   <button class="nav-btn" data-target="view-seg3" aria-pressed="false">3. Análisis detallado</button>
+
+  </nav>
+
+ </header>
+
+
+
+ <main class="container">
+
+  <!-- PANTALLA 1: PERSONA CON TIEMPO LIMITADO -->
+
+  <section id="view-seg1" class="segment-view active" aria-labelledby="title-seg1">
+
+   <div class="view-header">
+
+    <div>
+
+     <span class="tag">Segmento 1 · Gestión Ágil</span>
+
+     <h2 id="title-seg1">Pulso Comercial — Cotización Rápida</h2>
+
+    </div>
+
+    <div class="quick-access-bar" aria-label="Accesos rápidos superiores">
+
+     <button type="button" class="btn-outline quick-panel-btn" data-panel="panel-perfil" aria-expanded="false">👤 Perfil</button>
+
+     <div class="dropdown-wrap">
+
+      <button type="button" id="btn-contactos-drop" class="btn-outline" aria-expanded="false" aria-controls="dropdown-contactos">📇 Contactos ▾</button>
+
+      <div id="dropdown-contactos" class="dropdown-menu" hidden>
+
+       <p class="dropdown-title">Acceso rápido (1 clic)</p>
+
+       <button type="button" class="dropdown-item" data-client="Ferretería El Sol" data-monto="1450">⚡ Ferretería El Sol — S/ 1,450</button>
+
+       <button type="button" class="dropdown-item" data-client="Bodega San Martín" data-monto="890">⚡ Bodega San Martín — S/ 890</button>
+
+       <button type="button" class="dropdown-item" data-client="Servicios Lima Sur" data-monto="3200">⚡ Servicios Lima Sur — S/ 3,200</button>
+
+      </div>
+
+     </div>
+
+     <button type="button" class="btn-outline quick-panel-btn" data-panel="panel-historial" aria-expanded="false">🕒 Historial</button>
+
+    </div>
+
+   </div>
+
+
+
+   <div id="panel-perfil" class="card mini-drawer" hidden>
+
+    <strong>👤 Perfil activo:</strong> Asesor Comercial Pyme · Meta mensual: 78% completada · Respuesta promedio: 4 min.
+
+   </div>
+
+   <div id="panel-historial" class="card mini-drawer" hidden>
+
+    <strong>🕒 Últimos movimientos:</strong> Cotización #1042 enviada a Distribuidora Norte (Hace 12 min) · Seguimiento cerrado con Textil Andes (Hoy 08:10).
+
+   </div>
+
+
+
+   <div class="filter-bar" role="group" aria-label="Filtro de contactos, ventas y productos">
+
+    <button type="button" class="pill-btn active" data-filter-s1="todos">Todos</button>
+
+    <button type="button" class="pill-btn" data-filter-s1="contactos">Contactos</button>
+
+    <button type="button" class="pill-btn" data-filter-s1="ventas">Ventas</button>
+
+    <button type="button" class="pill-btn" data-filter-s1="productos">Productos</button>
+
+   </div>
+
+
+
+   <div class="grid-2-1">
+
+    <div>
+
+     <article class="card">
+
+      <h3>Acciones rápidas de cotización y seguimiento</h3>
+
+      <p class="muted">Completa o selecciona un contacto rápido y confirma en un clic.</p>
+
+
+
+      <div class="form-grid">
+
+       <label class="field">
+
+        <span>Cliente / Prospecto *</span>
+
+        <input type="text" id="s1-cliente" placeholder="Ej. Ferretería El Sol" value="Ferretería El Sol" />
+
+       </label>
+
+       <label class="field">
+
+        <span>Producto / Servicio *</span>
+
+        <select id="s1-producto">
+
+         <option value="Pack Insumos Mayorista">Pack Insumos Mayorista</option>
+
+         <option value="Mantenimiento Mensual">Mantenimiento Mensual</option>
+
+         <option value="Kit Punto de Venta">Kit Punto de Venta</option>
+
+        </select>
+
+       </label>
+
+       <label class="field">
+
+        <span>Monto estimado (S/) *</span>
+
+        <input type="number" id="s1-monto" min="1" value="1450" />
+
+       </label>
+
+      </div>
+
+
+
+      <div id="s1-error-box" class="error-box" role="alert" hidden>
+
+       <span>⚠️ Falta completar el cliente o un monto válido mayor a 0.</span>
+
+       <button type="button" id="s1-recuperar" class="btn-outline btn-sm">Restaurar datos sugeridos</button>
+
+      </div>
+
+
+
+      <div class="action-row">
+
+       <button type="button" id="btn-enviar-cotizacion" class="btn-accent">✅ Enviar cotización</button>
+
+       <button type="button" id="btn-cancelar-cotizacion" class="btn-outline">✖ Cancelar cotización</button>
+
+       <button type="button" id="btn-retroceder-s1" class="btn-outline">↩ Retroceder</button>
+
+       <button type="button" id="btn-limpiar-s1" class="btn-outline">🧹 Cancelar edición</button>
+
+      </div>
+
+
+
+      <div class="timeline-box" aria-live="polite">
+
+       <h4>Línea de tiempo de confirmación</h4>
+
+       <ol id="s1-timeline" class="timeline-list">
+
+        <li class="done">1. Borrador listo para revisión</li>
+
+        <li id="tl-step-2">2. Validación de sugerencias IA</li>
+
+        <li id="tl-step-3">3. Cotización enviada y confirmada</li>
+
+       </ol>
+
+      </div>
+
+     </article>
+
+
+
+     <article class="card">
+
+      <h3>Elementos filtrados (<span id="s1-filter-label">Todos</span>)</h3>
+
+      <ul id="s1-items-list" class="item-list">
+
+       <li data-cat="contactos">📇 <strong>Ferretería El Sol</strong> — Contacto caliente (Responde por WhatsApp)</li>
+
+       <li data-cat="ventas">💼 <strong>Venta #1045</strong> — Seguimiento pendiente de cierre hoy</li>
+
+       <li data-cat="productos">📦 <strong>Pack Insumos Mayorista</strong> — Stock disponible (Entrega 24h)</li>
+
+       <li data-cat="contactos">📇 <strong>Bodega San Martín</strong> — Solicita renovación de pedido</li>
+
+      </ul>
+
+     </article>
+
+    </div>
+
+
+
+    <aside class="card ai-panel" aria-label="Recomendaciones por IA para concretar ventas">
+
+     <span class="ai-pill">🤖 (Simulación IA) Asistente de Cierre</span>
+
+     <h3>Recomendaciones para concretar ventas</h3>
+
+     <p class="muted">Revisa y marca solo las sugerencias que deseas aplicar antes de enviar:</p>
+
+
+
+     <div class="ai-checklist">
+
+      <label class="check-item">
+
+       <input type="checkbox" class="s1-ai-check" value="Descuento 5% pronto pago" checked />
+
+       <span><strong>Ofrecer 5% por pago en 24h</strong><br /><small>Por qué: este cliente cerró 2 compras previas con incentivo rápido.</small></span>
+
+      </label>
+
+      <label class="check-item">
+
+       <input type="checkbox" class="s1-ai-check" value="Recordatorio automático 48h" checked />
+
+       <span><strong>Programar seguimiento en 48h</strong><br /><small>Por qué: reduce en 35% las cotizaciones sin respuesta.</small></span>
+
+      </label>
+
+      <label class="check-item">
+
+       <input type="checkbox" class="s1-ai-check" value="Adjuntar catálogo express" />
+
+       <span><strong>Adjuntar catálogo express PDF</strong><br /><small>Por qué: facilita compras adicionales sin llamadas largas.</small></span>
+
+      </label>
+
+     </div>
+
+
+
+     <div class="feedback-box" id="s1-ai-summary">
+
+      Control del usuario activo: <strong>2 sugerencias seleccionadas</strong> listas para aplicar al enviar.
+
+     </div>
+
+     <button type="button" id="btn-aplicar-ia-s1" class="btn-outline full-width">Aplicar sugerencias seleccionadas</button>
+
+    </aside>
+
+   </div>
+
+  </section>
+
+
+
+  <!-- PANTALLA 2: PERSONA QUE PRESENTA DISCAPACIDAD -->
+
+  <section id="view-seg2" class="segment-view" aria-labelledby="title-seg2" hidden>
+
+   <div class="view-header">
+
+    <div>
+
+     <span class="tag">Segmento 2 · Diseño Inclusivo</span>
+
+     <h2 id="title-seg2">Pulso Comercial — Flujo Guiado Accesible</h2>
+
+    </div>
+
+    <div class="a11y-controls" role="group" aria-label="Controles de accesibilidad">
+
+     <button type="button" class="btn-outline btn-toggle-font" aria-pressed="false">🔍 Agrandar letra (A+)</button>
+
+     <button type="button" class="btn-outline btn-toggle-contrast" aria-pressed="false">🌓 Alto contraste</button>
+
+    </div>
+
+   </div>
+
+
+
+   <div class="stepper" role="list" aria-label="Indicador de avance paso a paso">
+
+    <div class="step-item done" id="s2-step-1" role="listitem">Paso 1: Elegir modo ✓</div>
+
+    <div class="step-item" id="s2-step-2" role="listitem">Paso 2: Datos del cliente</div>
+
+    <div class="step-item" id="s2-step-3" role="listitem">Paso 3: Confirmar envío</div>
+
+   </div>
+
+
+
+   <div class="filter-bar" role="group" aria-label="Mostrar solo la información deseada">
+
+    <button type="button" class="pill-btn active" data-filter-s2="todo">Ver todo</button>
+
+    <button type="button" class="pill-btn" data-filter-s2="guia">Solo guía paso a paso</button>
+
+    <button type="button" class="pill-btn" data-filter-s2="glosario">Solo ayudas (?)</button>
+
+   </div>
+
+
+
+   <div class="grid-2-1">
+
+    <div>
+
+     <article class="card" id="s2-bloque-guia">
+
+      <h3>Elige cómo deseas completar tu cotización</h3>
+
+      <div class="mode-choice">
+
+       <button type="button" id="btn-modo-escuchar" class="btn-outline">🔊 Escuchar los pasos</button>
+
+       <button type="button" id="btn-modo-guiado" class="btn-accent">📝 Llenar datos de forma guiada</button>
+
+      </div>
+
+
+
+      <div class="guided-form">
+
+       <div class="field">
+
+        <div class="label-help">
+
+         <label for="s2-prospecto">Nombre del Prospecto</label>
+
+         <button type="button" class="help-btn" data-help="Un prospecto es una persona o empresa interesada en comprar tus productos." aria-label="Explicar qué es prospecto">?</button>
+
+        </div>
+
+        <input type="text" id="s2-prospecto" placeholder="Escribe el nombre del cliente" value="Panadería La Esperanza" />
+
+       </div>
+
+
+
+       <div class="field">
+
+        <div class="label-help">
+
+         <label for="s2-pipeline">Estado en Pipeline</label>
+
+         <button type="button" class="help-btn" data-help="Pipeline significa en qué etapa va la venta: inicio, cotización o cierre." aria-label="Explicar qué es pipeline">?</button>
+
+        </div>
+
+        <select id="s2-pipeline">
+
+         <option value="Cotización en curso">Cotización en curso</option>
+
+         <option value="Listo para cierre">Listo para cierre</option>
+
+         <option value="Postventa">Postventa</option>
+
+        </select>
+
+       </div>
+
+
+
+       <div class="field">
+
+        <div class="label-help">
+
+         <label for="s2-margen">Margen estimado (%)</label>
+
+         <button type="button" class="help-btn" data-help="El margen es la ganancia real que te queda después de pagar tus costos." aria-label="Explicar qué es margen">?</button>
+
+        </div>
+
+        <input type="number" id="s2-margen" min="1" max="100" value="25" />
+
+       </div>
+
+      </div>
+
+
+
+      <div id="s2-help-output" class="feedback-box" role="status" aria-live="polite">
+
+       💡 Presiona cualquier ícono <strong>?</strong> para ver una explicación simple aquí.
+
+      </div>
+
+
+
+      <div class="action-row">
+
+       <button type="button" id="btn-s2-anterior" class="btn-outline">⬅ Paso anterior</button>
+
+       <button type="button" id="btn-s2-siguiente" class="btn-accent">Avanzar al siguiente paso ➡</button>
+
+      </div>
+
+     </article>
+
+    </div>
+
+
+
+    <aside class="card ai-panel" aria-label="Modo de voz de IA">
+
+     <span class="ai-pill">🗣️ (Simulación IA) Modo de Voz Simple</span>
+
+     <h3>Asistente de Lectura y Guía</h3>
+
+     <p class="muted">Lee y explica qué hacer en cada paso usando palabras sencillas.</p>
+
+
+
+     <div id="s2-voice-text" class="feedback-box" aria-live="polite">
+
+      <strong>Paso 1 de 3:</strong> Elige si prefieres escuchar las instrucciones o escribir los datos guiados. No hay límite de tiempo.
+
+     </div>
+
+
+
+     <div class="action-col">
+
+      <button type="button" id="btn-generar-simple" class="btn-accent">✨ Generar información simple</button>
+
+      <button type="button" id="btn-leer-voz" class="btn-outline">🔊 Leer explicación en voz alta</button>
+
+     </div>
+
+    </aside>
+
+   </div>
+
+  </section>
+
+
+
+  <!-- PANTALLA 3: PERSONA QUE SE TOMA SU TIEMPO -->
+
+  <section id="view-seg3" class="segment-view" aria-labelledby="title-seg3" hidden>
+
+   <div class="view-header">
+
+    <div>
+
+     <span class="tag">Segmento 3 · Evaluación Detallada</span>
+
+     <h2 id="title-seg3">Pulso Comercial — Costos, Condiciones y Estrategia</h2>
+
+    </div>
+
+    <div class="a11y-controls" role="group" aria-label="Controles de visualización">
+
+     <button type="button" class="btn-outline btn-toggle-font" aria-pressed="false">🔍 A+ Letra</button>
+
+     <button type="button" class="btn-outline btn-toggle-contrast" aria-pressed="false">🌓 Alto contraste</button>
+
+    </div>
+
+   </div>
+
+
+
+   <div class="alert-banner" role="status">
+
+    🔔 <strong>Catálogo y precios actualizados hoy 08:00:</strong> Lista de insumos Q4 vigente · 2 productos con variación de stock.
+
+   </div>
+
+
+
+   <div class="filter-bar" role="group" aria-label="Filtrar costos y condiciones">
+
+    <button type="button" class="pill-btn active" data-filter-s3="todos">Todas las condiciones</button>
+
+    <button type="button" class="pill-btn" data-filter-s3="costos">Solo costos</button>
+
+    <button type="button" class="pill-btn" data-filter-s3="credito">Crédito y stock</button>
+
+   </div>
+
+
+
+   <div class="grid-2-1">
+
+    <div>
+
+     <article class="card">
+
+      <h3>Resumen de tiempo operativo, costos y condiciones del cliente</h3>
+
+      <table class="data-table">
+
+       <thead>
+
+        <tr>
+
+         <th>Concepto</th>
+
+         <th>Detalle / Condición</th>
+
+         <th>Estado</th>
+
+        </tr>
+
+       </thead>
+
+       <tbody id="s3-table-body">
+
+        <tr data-row-s3="costos">
+
+         <td>Tiempo operativo estimado</td>
+
+         <td>4.5 horas (preparación + despacho)</td>
+
+         <td>✅ Dentro de SLA</td>
+
+        </tr>
+
+        <tr data-row-s3="costos">
+
+         <td>Costos asociados</td>
+
+         <td>S/ 2,180 (insumos + logística local)</td>
+
+         <td>ℹ️ Precio actualizado</td>
+
+        </tr>
+
+        <tr data-row-s3="credito">
+
+         <td>Línea de crédito cliente</td>
+
+         <td>S/ 5,000 aprobados (Pago a 30 días)</td>
+
+         <td>✅ Sin deuda vencida</td>
+
+        </tr>
+
+        <tr data-row-s3="credito">
+
+         <td>Stock y restricciones</td>
+
+         <td>12 unidades disponibles (Mínimo pedido: 5)</td>
+
+         <td>⚠️ Stock ajustado</td>
+
+        </tr>
+
+       </tbody>
+
+      </table>
+
+
+
+      <div class="warning-box">
+
+       ⚠️ <strong>Alerta de disponibilidad:</strong> Si el pedido supera 12 unidades, el tiempo de entrega se extiende 48 horas adicionales.
+
+      </div>
+
+
+
+      <div class="chips-section">
+
+       <p><strong>Etiquetas de condiciones (editables):</strong></p>
+
+       <div id="s3-chips-container">
+
+        <span class="chip">Crédito 30 días <button type="button" class="remove-chip" aria-label="Quitar etiqueta Crédito 30 días">×</button></span>
+
+        <span class="chip">Stock verificado <button type="button" class="remove-chip" aria-label="Quitar etiqueta Stock verificado">×</button></span>
+
+        <span class="chip">Despacho prioritario <button type="button" class="remove-chip" aria-label="Quitar etiqueta Despacho prioritario">×</button></span>
+
+       </div>
+
+       <div class="chip-add-row">
+
+        <input type="text" id="s3-new-chip" placeholder="Agregar etiqueta (ej. Garantía 6 meses)" aria-label="Nueva etiqueta" />
+
+        <button type="button" id="btn-add-chip" class="btn-outline">+ Agregar</button>
+
+       </div>
+
+      </div>
+
+
+
+      <div class="action-row">
+
+       <button type="button" id="btn-cotizar-s3" class="btn-accent">📄 Cotizar (Ver resumen antes de enviar)</button>
+
+      </div>
+
+
+
+      <div id="s3-resumen-previo" class="feedback-box" hidden>
+
+       <h4>Resumen previo al envío</h4>
+
+       <p id="s3-resumen-texto"></p>
+
+       <div class="action-row">
+
+        <button type="button" id="btn-confirmar-envio-s3" class="btn-accent">✅ Confirmar y enviar cotización</button>
+
+        <button type="button" id="btn-cerrar-resumen-s3" class="btn-outline">Seguir revisando</button>
+
+       </div>
+
+      </div>
+
+     </article>
+
+    </div>
+
+
+
+    <aside class="card ai-panel" aria-label="Recomendaciones IA y paneles de apoyo">
+
+     <span class="ai-pill">🤖 (Simulación IA) Estrategia Comercial</span>
+
+     <h3>Recomendaciones por búsquedas, ventas y contactos</h3>
+
+
+
+     <div class="slider-group">
+
+      <label for="s3-priority-slider">Prioridad comercial: <strong id="s3-priority-val">70%</strong> (Enfoque: <span id="s3-priority-mode">Rentabilidad</span>)</label>
+
+      <input type="range" id="s3-priority-slider" min="10" max="100" value="70" />
+
+     </div>
+
+
+
+     <div id="s3-ai-explain" class="feedback-box">
+
+      <strong>Explicabilidad IA:</strong> Con prioridad al 70%, se priorizan clientes con historial de pago puntual y margen superior al 22%.
+
+     </div>
+
+
+
+     <div class="support-panel">
+
+      <h4>📉 Clientes inactivos (+30 días)</h4>
+
+      <ul id="s3-inactivos">
+
+       <li>Comercial Santa Rosa — Última compra hace 42 días (Ticket: S/ 1,900)</li>
+
+       <li>Taller Mecánico Sur — Sin contacto hace 35 días</li>
+
+      </ul>
+
+     </div>
+
+
+
+     <div class="support-panel">
+
+      <h4>🚀 Oportunidades de venta</h4>
+
+      <ul id="s3-oportunidades">
+
+       <li>Reposición trimestral en Distribuidora Central (Probabilidad: 82%)</li>
+
+       <li>Venta cruzada de mantenimiento en Servicios Lima Sur</li>
+
+      </ul>
+
+     </div>
+
+    </aside>
+
+   </div>
+
+  </section>
+
+ </main>
+
+
+
+ <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+ <script src="./script.js"></script>
+
+</body>
+
+</html>
